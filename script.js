@@ -39,11 +39,13 @@
   // fechamento da aba, algo que navegadores modernos não permitem de forma confiável.
   const exitBanner = document.getElementById("exit-intent");
   const closeExitBanner = exitBanner?.querySelector(".exit-intent-close");
-  const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // `any-*` also recognizes a mouse connected to a touch-first laptop/tablet.
+  const desktopPointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches;
+  const exitIntentStorageKey = "exitIntentHandledV2";
   let exitIntentHandled = false;
 
   try {
-    exitIntentHandled = sessionStorage.getItem("exitIntentHandled") === "1";
+    exitIntentHandled = sessionStorage.getItem(exitIntentStorageKey) === "1";
   } catch (_) {
     // Se o armazenamento estiver bloqueado, o controle continua válido nesta página.
   }
@@ -52,22 +54,25 @@
     if (!exitBanner) return;
     exitBanner.classList.remove("is-visible");
     exitBanner.hidden = true;
-    try { sessionStorage.setItem("exitIntentHandled", "1"); } catch (_) {}
+    try { sessionStorage.setItem(exitIntentStorageKey, "1"); } catch (_) {}
     exitIntentHandled = true;
   };
 
   const showExitBanner = () => {
     if (!exitBanner || !desktopPointer || exitIntentHandled) return;
     exitIntentHandled = true;
-    try { sessionStorage.setItem("exitIntentHandled", "1"); } catch (_) {}
+    try { sessionStorage.setItem(exitIntentStorageKey, "1"); } catch (_) {}
     exitBanner.hidden = false;
     requestAnimationFrame(() => exitBanner.classList.add("is-visible"));
   };
 
   if (exitBanner && desktopPointer && !exitIntentHandled) {
-    document.addEventListener("mouseout", event => {
-      if (event.relatedTarget === null && event.clientY <= 0) showExitBanner();
+    document.addEventListener("mouseleave", event => {
+      if (event.clientY <= 0) showExitBanner();
     });
     closeExitBanner?.addEventListener("click", dismissExitBanner);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && exitBanner.classList.contains("is-visible")) dismissExitBanner();
+    });
   }
 })();
