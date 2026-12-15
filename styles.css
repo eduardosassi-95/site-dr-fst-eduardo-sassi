@@ -330,3 +330,5 @@ h1 em,h2 em { background:linear-gradient(105deg,#247fc1 5%,#25b8b0 90%); -webkit
   .content-section { padding: 42px 0; }
   .content-grid { grid-template-columns: 1fr; }
 }
+
+.footer-bottom { flex-wrap: wrap; }
