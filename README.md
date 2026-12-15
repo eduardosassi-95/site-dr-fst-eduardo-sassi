@@ -6,7 +6,7 @@ Template estático responsivo, sem framework e sem dependências de JavaScript e
 
 - `index.html`: conteúdo, metadados SEO, Open Graph e dados estruturados.
 - `styles.css`: layout responsivo, tipografia, identidade visual escura e cards de conteúdo com links que ampliam a área clicável.
-- `script.js`: menu mobile, ano automático, links de WhatsApp e banner de intenção de saída em desktop. O site usa o tema escuro como padrão, sem alternador de tema.
+- `script.js`: menu mobile, ano automático, links de WhatsApp e banner de intenção de saída em desktop.
 - Botão flutuante do WhatsApp: fixo no canto inferior direito em desktop e celular. O banner de saída aparece uma vez por sessão quando o cursor sai pelo topo da janela em dispositivos com mouse; não detecta com confiabilidade o fechamento de abas e não é exibido em telas touch.
 - `config.js`: configurações que devem ser preenchidas antes da publicação.
 - Retratos e foto da sala de atendimento: imagens publicadas pelo proprietário no Perfil da Empresa do Google e carregadas diretamente do Google. O símbolo oficial da fisioterapia continua sendo a única marca.
