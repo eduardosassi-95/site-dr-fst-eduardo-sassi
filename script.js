@@ -39,8 +39,6 @@
   // fechamento da aba, algo que navegadores modernos não permitem de forma confiável.
   const exitBanner = document.getElementById("exit-intent");
   const closeExitBanner = exitBanner?.querySelector(".exit-intent-close");
-  // `any-*` also recognizes a mouse connected to a touch-first laptop/tablet.
-  const desktopPointer = window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches;
   const exitIntentStorageKey = "exitIntentHandledV2";
   let exitIntentHandled = false;
 
@@ -59,17 +57,21 @@
   };
 
   const showExitBanner = () => {
-    if (!exitBanner || !desktopPointer || exitIntentHandled) return;
+    if (!exitBanner || exitIntentHandled) return;
     exitIntentHandled = true;
     try { sessionStorage.setItem(exitIntentStorageKey, "1"); } catch (_) {}
     exitBanner.hidden = false;
     requestAnimationFrame(() => exitBanner.classList.add("is-visible"));
   };
 
-  if (exitBanner && desktopPointer && !exitIntentHandled) {
-    document.addEventListener("mouseleave", event => {
-      if (event.clientY <= 0) showExitBanner();
-    });
+  if (exitBanner && !exitIntentHandled) {
+    const handleExitIntent = event => {
+      const leftThroughTop = event.clientY <= 0;
+      const leftDocument = event.type === "mouseleave" || event.relatedTarget === null;
+      if (leftThroughTop && leftDocument) showExitBanner();
+    };
+    document.addEventListener("mouseout", handleExitIntent);
+    document.addEventListener("mouseleave", handleExitIntent);
     closeExitBanner?.addEventListener("click", dismissExitBanner);
     document.addEventListener("keydown", event => {
       if (event.key === "Escape" && exitBanner.classList.contains("is-visible")) dismissExitBanner();
