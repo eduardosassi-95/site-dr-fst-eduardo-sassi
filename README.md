@@ -24,11 +24,9 @@ Template estático responsivo, sem framework e sem dependências de JavaScript e
 
 ## Publicação no Cloudflare
 
-1. Crie um repositório no GitHub e envie todos os arquivos desta pasta para a raiz do repositório.
-2. No painel Cloudflare, entre em **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
-3. Autorize o GitHub e selecione o repositório.
-4. O site atual está em um endereço temporário `*.workers.dev`. Confirme no painel do Cloudflare o comando e o fluxo de deploy configurados para esse Worker.
-5. Depois, conecte o domínio `.com.br` escolhido e troque os metadados e arquivos de SEO para a URL final.
+1. O repositório deste site já está conectado ao GitHub. Confira no Cloudflare se o deploy está integrado à branch `main`.
+2. O site atual usa um endereço temporário `*.workers.dev`. Confirme no painel do Cloudflare o fluxo de deploy configurado para esse Worker.
+3. Quando o domínio `.com.br` for escolhido, conecte-o ao serviço e troque os metadados e arquivos de SEO para a URL final.
 
 ## Google e Meta
 
