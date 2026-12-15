@@ -9,7 +9,7 @@ Template estático responsivo, sem framework e sem dependências de JavaScript e
 - `script.js`: menu mobile, ano automático, links de WhatsApp e banner de intenção de saída em desktop.
 - Botão flutuante do WhatsApp: fixo no canto inferior direito em desktop e celular. O banner de saída aparece uma vez por sessão quando o cursor sai pelo topo da janela em dispositivos com mouse; não detecta com confiabilidade o fechamento de abas e não é exibido em telas touch.
 - `config.js`: configurações que devem ser preenchidas antes da publicação.
-- `assets/`: ilustração vetorial. O símbolo escolhido para a marca é carregado do Wikimedia Commons.
+- `assets/`: ilustração vetorial de apoio. O único símbolo de marca é o símbolo de fisioterapia escolhido, carregado do Wikimedia Commons.
 - `robots.txt`: permite rastreamento; `index.html` usa `noindex, follow` enquanto o site está no domínio temporário. O `sitemap.xml` será criado quando o domínio definitivo estiver escolhido.
 - `_headers`: cabeçalhos HTTP para Cloudflare Pages.
 
@@ -19,7 +19,7 @@ Template estático responsivo, sem framework e sem dependências de JavaScript e
 2. Quando o domínio `.com.br` for escolhido, configure `canonical`, `og:url`, `og:image` e ative indexação no HTML.
 3. Atualize `robots.txt` e crie o `sitemap.xml` com as URLs finais.
 4. Confira endereço, serviços, área de atendimento, textos e informações profissionais.
-5. Adicione nome, CREFITO, telefone, e-mail, horários e demais informações que desejar divulgar. Não publique dados que não tenham sido conferidos.
+5. O site divulga o nome profissional, CREFITO-8 333469-F e endereço presencial confirmado. Confira telefone, horários, área de atendimento e demais informações antes da divulgação.
 6. Adicione fotos reais e autorizadas da clínica/equipe, otimizadas em WebP ou AVIF, quando disponíveis.
 
 ## Publicação no Cloudflare
