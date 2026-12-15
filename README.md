@@ -10,7 +10,7 @@ Template estático responsivo, sem framework e sem dependências de JavaScript e
 - Botão flutuante do WhatsApp: fixo no canto inferior direito em desktop e celular. O banner de saída aparece uma vez por sessão quando o cursor sai pelo topo da janela em dispositivos com mouse; não detecta com confiabilidade o fechamento de abas e não é exibido em telas touch.
 - `config.js`: configurações que devem ser preenchidas antes da publicação.
 - `assets/`: ilustração vetorial e favicon.
-- `robots.txt` e `sitemap.xml`: arquivos básicos para mecanismos de busca.
+- `robots.txt`: permite rastreamento; gere o `sitemap.xml` quando o domínio definitivo estiver definido.
 - `_headers`: cabeçalhos HTTP para Cloudflare Pages.
 
 ## Antes de publicar
@@ -59,4 +59,4 @@ Este é um template inicial, não uma auditoria jurídica, médica ou de SEO. Re
 
 
 ## Identidade visual e marca
-O cabeçalho e o rodapé usam um placeholder textual “LOGO”. Substitua-o somente quando tiver o arquivo oficial da sua marca. Não há símbolo ou logotipo fictício. A paleta azul–verde-água, transparências e animações são implementadas em CSS; animações respeitam `prefers-reduced-motion`.
+O símbolo da fisioterapia escolhido pelo proprietário é usado em versão monocromática no cabeçalho, rodapé, favicon e elemento visual. A fonte é o [arquivo Physiotherapy symbol.svg no Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Physiotherapy_symbol.svg), dedicado ao domínio público pelo autor. A paleta azul–verde-água, transparências e animações são implementadas em CSS; animações respeitam `prefers-reduced-motion`.
