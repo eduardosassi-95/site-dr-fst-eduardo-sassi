@@ -437,3 +437,5 @@ body { background: radial-gradient(ellipse at 78% 2%,rgba(25,104,130,.28),transp
 @media (prefers-reduced-motion:reduce) { .hero-symbol-orbit, .hero-feature-symbol, .floating-card-top, .floating-card-bottom { animation: none !important; } }
 
 header .brand-symbol, .about-symbol { filter: brightness(0) invert(1); }
+
+@media (max-width:640px) { .nav-links { background: rgba(14,34,49,.97); border-color: rgba(210,239,246,.16); box-shadow: 0 18px 50px rgba(0,0,0,.34); } .nav-links a:not(.nav-cta) { color: #deeff4; } .nav-links .nav-cta { color: #dff8f7; background: rgba(53,164,175,.18); border-color: rgba(112,208,211,.28); } }
