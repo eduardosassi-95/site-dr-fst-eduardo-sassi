@@ -1,2 +1,61 @@
-# site-dr-fst-eduardo-sassi
-website
+# Dr. Fst. Eduardo Sassi — site inicial
+
+Template estático responsivo, sem framework e sem dependências de JavaScript externas. Preparado para GitHub + Cloudflare Pages.
+
+## Estrutura
+
+- `index.html`: conteúdo, metadados SEO, Open Graph e dados estruturados.
+- `styles.css`: layout responsivo, tipografia e identidade visual.
+- `script.js`: menu mobile, ano automático e links de WhatsApp.
+- `config.js`: configurações que devem ser preenchidas antes da publicação.
+- `assets/`: ilustração vetorial e favicon.
+- `robots.txt` e `sitemap.xml`: arquivos básicos para mecanismos de busca.
+- `_headers`: cabeçalhos HTTP para Cloudflare Pages.
+
+## Antes de publicar
+
+1. Abra `config.js` e substitua `5541XXXXXXXXX` pelo WhatsApp real, com código do país e DDD, apenas números.
+2. Em `index.html`, substitua `https://www.seudominio.com.br/` pelo domínio definitivo em `canonical`, Open Graph e JSON-LD quando aplicável.
+3. Atualize `robots.txt` e `sitemap.xml` com o domínio definitivo.
+4. Confira endereço, serviços, área de atendimento, textos e informações profissionais.
+5. Adicione nome, CREFITO, telefone, e-mail, horários e demais informações que desejar divulgar. Não publique dados que não tenham sido conferidos.
+6. Adicione fotos reais e autorizadas da clínica/equipe, otimizadas em WebP ou AVIF, quando disponíveis.
+
+## Publicar com GitHub + Cloudflare Pages
+
+1. Crie um repositório no GitHub e envie todos os arquivos desta pasta para a raiz do repositório.
+2. No painel Cloudflare, entre em **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
+3. Autorize o GitHub e selecione o repositório.
+4. Para este projeto estático, use:
+   - Framework preset: `None`
+   - Build command: deixar vazio
+   - Build output directory: `/` (ou `.` se o painel solicitar caminho relativo)
+5. Publique. O Cloudflare fornecerá um endereço temporário `*.pages.dev`.
+6. Depois, conecte seu domínio próprio no painel do projeto.
+
+## Google e Meta
+
+- Google Tag Manager: instale o snippet oficial fornecido pela sua conta GTM no `<head>` e o trecho `noscript` logo após a abertura de `<body>`.
+- Google Analytics 4: preferencialmente configure pelo Google Tag Manager para centralizar tags.
+- Meta Pixel: configure pelo GTM ou adicione o código oficial da Meta.
+- Google Search Console: verifique o domínio e envie `/sitemap.xml`.
+
+Não coloque chaves secretas ou tokens privados no HTML/JavaScript público. Para cookies e rastreadores não essenciais, implemente uma solução de consentimento compatível com a LGPD antes de ativá-los.
+
+## Performance e responsividade
+
+O site usa HTML sem framework, CSS responsivo, JavaScript pequeno, ilustração SVG local e respeito à preferência `prefers-reduced-motion`. O CSS usa Google Fonts como melhoria progressiva; se o serviço de fontes não carregar, fontes de sistema serão utilizadas.
+
+Antes do lançamento, teste em:
+- Android e iOS, em telas pequenas e grandes.
+- Desktop e notebook.
+- Lighthouse / PageSpeed Insights (mobile e desktop).
+- Navegação por teclado e leitor de tela.
+
+## Observações
+
+Este é um template inicial, não uma auditoria jurídica, médica ou de SEO. Revise todas as informações e valide a conformidade profissional e de privacidade antes de publicar. Não há formulário de coleta de dados nesta versão.
+
+
+## Identidade visual e marca
+O cabeçalho e o rodapé usam um placeholder textual “LOGO”. Substitua-o somente quando tiver o arquivo oficial da sua marca. Não há símbolo ou logotipo fictício. A paleta azul–verde-água, transparências e animações são implementadas em CSS; animações respeitam `prefers-reduced-motion`.
