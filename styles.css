@@ -614,3 +614,20 @@ html[data-contrast="high"] img, html[data-contrast="high"] svg { filter:grayscal
 .profile-portrait { float:right; width:136px; height:136px; margin:4px 0 18px 26px; object-fit:cover; object-position:center; border:4px solid rgba(255,255,255,.92); border-radius:50%; box-shadow:0 0 0 4px rgba(32,167,176,.55),0 14px 34px rgba(0,0,0,.2); }
 body[data-theme="light"] .profile-portrait { border-color:#fff; box-shadow:0 0 0 4px rgba(23,108,145,.28),0 12px 30px rgba(20,70,94,.15); }
 @media (max-width:560px) { .profile-portrait { width:100px; height:100px; margin:5px 0 12px 16px; } }
+
+/* Fotografias próprias do Perfil da Empresa, integradas à direção visual do site */
+.about-portrait-card { position:relative; z-index:2; width:min(242px,70%); margin:0 auto; overflow:hidden; border:1px solid rgba(255,255,255,.8); border-radius:25px; background:rgba(9,30,45,.78); box-shadow:0 20px 48px rgba(0,0,0,.26),0 0 0 7px rgba(101,203,216,.13); transform:rotate(-2deg); }
+.about-portrait-card img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 35%; }
+.about-portrait-card figcaption { padding:12px 10px; color:#f7fbfd; text-align:center; font-size:12px; font-weight:700; letter-spacing:.025em; }
+body[data-theme="light"] .about-portrait-card { border-color:#fff; background:#12384f; box-shadow:0 18px 42px rgba(20,70,94,.2),0 0 0 7px rgba(23,108,145,.12); }
+.clinic-photo { width:min(760px,100%); margin:24px 0 30px; overflow:hidden; border:1px solid rgba(210,239,246,.2); border-radius:22px; background:rgba(225,244,249,.07); box-shadow:0 16px 38px rgba(0,0,0,.14); }
+.clinic-photo img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; object-position:center; }
+.clinic-photo figcaption { padding:11px 15px; color:#edf6fb; font-size:13px; line-height:1.5; }
+body[data-theme="light"] .clinic-photo { border-color:rgba(31,83,105,.2); background:rgba(255,255,255,.88); box-shadow:0 14px 32px rgba(20,70,94,.1); }
+body[data-theme="light"] .clinic-photo figcaption { color:#173446; }
+html[data-contrast="high"] .about-portrait-card figcaption,
+html[data-contrast="high"] .clinic-photo figcaption { color:#000!important; background:#fff!important; }
+@media (max-width:560px) {
+  .about-portrait-card { width:min(206px,72%); }
+  .clinic-photo { border-radius:16px; }
+}
