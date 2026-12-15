@@ -515,3 +515,8 @@ h1 em, h2 em {
   box-shadow: 0 16px 34px rgba(3,30,48,.5), inset 0 1px rgba(255,255,255,.24);
 }
 .exit-intent-cta { background: linear-gradient(110deg, #145c80, #126b6d); }
+
+.nav-links a:not(.nav-cta), .back-top, .content-faq a, .footer a:not(.brand) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
