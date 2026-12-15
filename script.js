@@ -25,7 +25,7 @@
       const message = encodeURIComponent(link.dataset.message || "Olá! Gostaria de informações sobre fisioterapia.");
       link.href = `https://wa.me/${number}?text=${message}`;
       link.target = "_blank";
-      link.rel = "noopener";
+      link.rel = "noopener noreferrer";
     } else {
       link.href = "#contato";
       link.addEventListener("click", event => {
@@ -34,4 +34,40 @@
       });
     }
   });
+
+  // Exit intent: funciona em dispositivos com mouse; não tenta detectar o
+  // fechamento da aba, algo que navegadores modernos não permitem de forma confiável.
+  const exitBanner = document.getElementById("exit-intent");
+  const closeExitBanner = exitBanner?.querySelector(".exit-intent-close");
+  const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let exitIntentHandled = false;
+
+  try {
+    exitIntentHandled = sessionStorage.getItem("exitIntentHandled") === "1";
+  } catch (_) {
+    // Se o armazenamento estiver bloqueado, o controle continua válido nesta página.
+  }
+
+  const dismissExitBanner = () => {
+    if (!exitBanner) return;
+    exitBanner.classList.remove("is-visible");
+    exitBanner.hidden = true;
+    try { sessionStorage.setItem("exitIntentHandled", "1"); } catch (_) {}
+    exitIntentHandled = true;
+  };
+
+  const showExitBanner = () => {
+    if (!exitBanner || !desktopPointer || exitIntentHandled) return;
+    exitIntentHandled = true;
+    try { sessionStorage.setItem("exitIntentHandled", "1"); } catch (_) {}
+    exitBanner.hidden = false;
+    requestAnimationFrame(() => exitBanner.classList.add("is-visible"));
+  };
+
+  if (exitBanner && desktopPointer && !exitIntentHandled) {
+    document.addEventListener("mouseout", event => {
+      if (event.relatedTarget === null && event.clientY <= 0) showExitBanner();
+    });
+    closeExitBanner?.addEventListener("click", dismissExitBanner);
+  }
 })();

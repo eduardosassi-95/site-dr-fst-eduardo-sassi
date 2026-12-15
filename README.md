@@ -6,7 +6,8 @@ Template estático responsivo, sem framework e sem dependências de JavaScript e
 
 - `index.html`: conteúdo, metadados SEO, Open Graph e dados estruturados.
 - `styles.css`: layout responsivo, tipografia e identidade visual.
-- `script.js`: menu mobile, ano automático e links de WhatsApp.
+- `script.js`: menu mobile, ano automático, links de WhatsApp e banner de intenção de saída em desktop.
+- Botão flutuante do WhatsApp: fixo no canto inferior direito em desktop e celular. O banner de saída aparece uma vez por sessão quando o cursor sai pelo topo da janela em dispositivos com mouse; não detecta com confiabilidade o fechamento de abas e não é exibido em telas touch.
 - `config.js`: configurações que devem ser preenchidas antes da publicação.
 - `assets/`: ilustração vetorial e favicon.
 - `robots.txt` e `sitemap.xml`: arquivos básicos para mecanismos de busca.
@@ -14,7 +15,7 @@ Template estático responsivo, sem framework e sem dependências de JavaScript e
 
 ## Antes de publicar
 
-1. Abra `config.js` e substitua `5541XXXXXXXXX` pelo WhatsApp real, com código do país e DDD, apenas números.
+1. O `config.js` já está configurado com o WhatsApp informado: `5541992241206`. Confira se o número está correto antes de divulgar.
 2. Em `index.html`, substitua `https://www.seudominio.com.br/` pelo domínio definitivo em `canonical`, Open Graph e JSON-LD quando aplicável.
 3. Atualize `robots.txt` e `sitemap.xml` com o domínio definitivo.
 4. Confira endereço, serviços, área de atendimento, textos e informações profissionais.
