@@ -532,12 +532,20 @@ h1 em, h2 em {
   .clinic-photo { border-radius:16px; }
 }
 
-/* Cards de atendimento e conteúdo com área de clique ampliada */
-.content-card, .service-card { position:relative; cursor:pointer; transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
-.content-card > a::after, .service-card > a::after { content:""; position:absolute; inset:0; z-index:1; border-radius:inherit; }
-.content-card:hover, .service-card:hover { transform:translateY(-3px); border-color:rgba(112,208,211,.52); }
-.content-card:focus-within, .service-card:focus-within { outline:3px solid #c8f0ff; outline-offset:4px; }
-.content-card > a, .service-card > a { text-decoration:none; }
+/* Cards com links usam toda a superfície como alvo de clique */
+article.content-card:has(> a[href]), article.service-card:has(> a[href]) {
+  position:relative; cursor:pointer;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+article.content-card > a[href]::after, article.service-card > a[href]::after {
+  content:""; position:absolute; inset:0; z-index:1; border-radius:inherit;
+}
+article.content-card:has(> a[href]):hover, article.service-card:has(> a[href]):hover {
+  transform:translateY(-3px); border-color:rgba(112,208,211,.52);
+}
+article.content-card:has(> a[href]):focus-within,
+article.service-card:has(> a[href]):focus-within { outline:3px solid #c8f0ff; outline-offset:4px; }
+article.content-card > a[href], article.service-card > a[href] { text-decoration:none; }
 @media (prefers-reduced-motion: reduce) {
-  .content-card, .service-card { transition:none; }
+  article.content-card, article.service-card { transition:none; transform:none; }
 }
