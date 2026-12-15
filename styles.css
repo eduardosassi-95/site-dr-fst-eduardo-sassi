@@ -455,3 +455,53 @@ h1 em, h2 em {
 .step > span { color: #63d9d7; }
 
 :where(a, button, summary):focus-visible, .whatsapp-float:focus-visible, .exit-intent a:focus-visible, .exit-intent-close:focus-visible { outline: 3px solid #8de7e1; outline-offset: 4px; }
+
+/* Contraste reforçado para leitura em fundos escuros */
+:root {
+  --ink: #f8fbfd;
+  --muted: #e8eff3;
+  --green-2: #d2f5f3;
+}
+body { color: #f8fbfd; }
+.brand-name, .brand-name small { color: #f4f8fa; }
+.nav-links { color: #f3f7fa; }
+.nav-links a:not(.nav-cta) { color: #f3f7fa; }
+.hero-lead, .hero-note, .section-description, .about-content p, .step p,
+.service-card p, .service-card-featured p, .disclaimer, .hero-bottom,
+.content-lead, .content-section p, .content-section li, .content-card p,
+.content-byline, .content-breadcrumb, .content-kicker, .content-sources,
+.footer, .footer-main > p, .footer-bottom, .back-top {
+  color: #f0f5f7;
+}
+.floating-card, .floating-card small { color: #f8fbfd; }
+.content-hero h1, .content-section h2, .content-section h3,
+.service-card h3, .about-content h3, .contact-section h2,
+.intro-statement, .intro-statement strong, .step h3 {
+  color: #f8fbfd;
+}
+.eyebrow, .section-kicker, .pill, .visual-caption, .service-number,
+.service-card-featured .service-number, .contact-item > span,
+.contact-section .section-kicker {
+  color: #e7f7fa;
+}
+.text-link, .card-link, .content-card a, .content-sources a,
+.content-section a:not(.button):not(.text-link), .content-breadcrumb a {
+  color: #c8f0ff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.text-link:hover, .card-link:hover, .content-card a:hover,
+.content-section a:not(.button):not(.text-link):hover {
+  color: #ffffff;
+  text-decoration-thickness: 2px;
+}
+h1 em, h2 em {
+  background-image: linear-gradient(105deg, #ffffff 5%, #d8f5ff 90%);
+  -webkit-text-fill-color: transparent;
+}
+:where(a, button, summary):focus-visible, .whatsapp-float:focus-visible,
+.exit-intent a:focus-visible, .exit-intent-close:focus-visible {
+  outline-color: #ffffff;
+  outline-offset: 4px;
+}
