@@ -5,11 +5,11 @@ Template estático responsivo, sem framework e sem dependências de JavaScript e
 ## Estrutura
 
 - `index.html`: conteúdo, metadados SEO, Open Graph e dados estruturados.
-- `styles.css`: layout responsivo, tipografia e identidade visual.
-- `script.js`: menu mobile, ano automático, links de WhatsApp e banner de intenção de saída em desktop.
+- `styles.css`: layout responsivo, tipografia, identidade visual escura e cards de conteúdo com links que ampliam a área clicável.
+- `script.js`: menu mobile, ano automático, links de WhatsApp e banner de intenção de saída em desktop. O site usa o tema escuro como padrão, sem alternador de tema.
 - Botão flutuante do WhatsApp: fixo no canto inferior direito em desktop e celular. O banner de saída aparece uma vez por sessão quando o cursor sai pelo topo da janela em dispositivos com mouse; não detecta com confiabilidade o fechamento de abas e não é exibido em telas touch.
 - `config.js`: configurações que devem ser preenchidas antes da publicação.
-- `assets/`: ilustração vetorial de apoio. O único símbolo de marca é o símbolo de fisioterapia escolhido, carregado do Wikimedia Commons.
+- Retratos e foto da sala de atendimento: imagens publicadas pelo proprietário no Perfil da Empresa do Google e carregadas diretamente do Google. O símbolo oficial da fisioterapia continua sendo a única marca.
 - `robots.txt`: permite rastreamento; `index.html` usa `noindex, follow` enquanto o site está no domínio temporário. O `sitemap.xml` será criado quando o domínio definitivo estiver escolhido.
 - `_headers`: cabeçalhos HTTP para Cloudflare Pages.
 
@@ -20,7 +20,7 @@ Template estático responsivo, sem framework e sem dependências de JavaScript e
 3. Atualize `robots.txt` e crie o `sitemap.xml` com as URLs finais.
 4. Confira endereço, serviços, área de atendimento, textos e informações profissionais.
 5. O site divulga o nome profissional, CREFITO-8 333469-F e endereço presencial confirmado. Confira telefone, horários, área de atendimento e demais informações antes da divulgação.
-6. Adicione fotos reais e autorizadas da clínica/equipe, otimizadas em WebP ou AVIF, quando disponíveis.
+6. Antes da publicação definitiva, considere guardar as fotos autorizadas em `assets/` com dimensões e compressão adequadas, para não depender de URLs externas do Google.
 
 ## Publicação no Cloudflare
 
