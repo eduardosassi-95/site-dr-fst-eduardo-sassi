@@ -450,3 +450,6 @@ h1 em, h2 em {
 .nav-cta { color: #ecf8fb; }
 .content-hero .text-link { color: #9ae6e4; }
 .content-hero .text-link:hover { color: #d2fbf4; }
+
+.eyebrow, .section-kicker { color: #94e4e0; }
+.step > span { color: #63d9d7; }
