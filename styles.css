@@ -271,3 +271,23 @@ h1 em,h2 em { background:linear-gradient(105deg,#247fc1 5%,#25b8b0 90%); -webkit
     height: 56px;
   }
 }
+
+
+/* Official physiotherapy symbol supplied by the site owner. */
+.brand-symbol {
+  display: block;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 44px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0) saturate(100%);
+}
+.footer .brand-symbol { filter: brightness(0) invert(1); }
+.about-center { transform: none; }
+.about-symbol {
+  display: block;
+  width: 62px;
+  height: 92px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0) saturate(100%);
+}
