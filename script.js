@@ -24,7 +24,7 @@
     if (validNumber) {
       const message = encodeURIComponent(link.dataset.message || "Olá! Gostaria de informações sobre fisioterapia.");
       link.href = `https://wa.me/${number}?text=${message}`;
-      link.target = "_blank";
+      link.target = "_self";
       link.rel = "noopener noreferrer";
     } else {
       link.href = "#contato";
