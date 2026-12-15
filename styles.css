@@ -435,3 +435,5 @@ body { background: radial-gradient(ellipse at 78% 2%,rgba(25,104,130,.28),transp
 .hero-art { min-height: 480px; display: grid; align-items: center; }
 @media (max-width:640px) { .hero-art { min-height: 340px; } .hero-symbol-stage { width: min(92vw,390px); } .hero-symbol-orbit-one { inset: 9%; } .hero-symbol-orbit-two { inset: 17%; } .floating-card { padding: 11px 12px; } .floating-card-top { left: -2%; } .floating-card-bottom { right: -1%; } }
 @media (prefers-reduced-motion:reduce) { .hero-symbol-orbit, .hero-feature-symbol, .floating-card-top, .floating-card-bottom { animation: none !important; } }
+
+header .brand-symbol, .about-symbol { filter: brightness(0) invert(1); }
