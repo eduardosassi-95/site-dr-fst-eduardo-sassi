@@ -1,4 +1,63 @@
 (() => {
+
+  const root = document.documentElement;
+  const preferenceKeys = { theme: "siteAppearanceTheme", contrast: "siteAppearanceContrast" };
+  const controlsHost = document.querySelector(".nav");
+  if (controlsHost) {
+    const controls = document.createElement("div");
+    controls.className = "appearance-controls";
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", "Aparência e acessibilidade");
+    controls.innerHTML = `
+      <button class="appearance-toggle theme-toggle" type="button" aria-pressed="false" title="Ativar tema claro colorido" aria-label="Ativar tema claro colorido">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+      </button>
+      <button class="appearance-toggle contrast-toggle" type="button" aria-pressed="false" title="Ativar alto contraste preto e branco" aria-label="Ativar alto contraste preto e branco">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>
+      </button>`;
+    const menuToggle = controlsHost.querySelector(".menu-toggle");
+    controlsHost.insertBefore(controls, menuToggle || controlsHost.firstChild);
+  }
+
+  const themeButton = document.querySelector(".theme-toggle");
+  const contrastButton = document.querySelector(".contrast-toggle");
+  let savedTheme = "dark";
+  let savedContrast = "normal";
+  try {
+    savedTheme = localStorage.getItem(preferenceKeys.theme) || "dark";
+    savedContrast = localStorage.getItem(preferenceKeys.contrast) || "normal";
+  } catch (_) {}
+  const applyAppearance = () => {
+    const light = savedTheme === "light";
+    const high = savedContrast === "high";
+    document.body.dataset.theme = light ? "light" : "dark";
+    root.dataset.theme = light ? "light" : "dark";
+    root.dataset.contrast = high ? "high" : "normal";
+    themeButton?.setAttribute("aria-pressed", String(light));
+    contrastButton?.setAttribute("aria-pressed", String(high));
+    if (themeButton) {
+      const label = light ? "Ativar tema escuro" : "Ativar tema claro colorido";
+      themeButton.setAttribute("aria-label", label);
+      themeButton.title = label;
+    }
+    if (contrastButton) {
+      const label = high ? "Desativar alto contraste" : "Ativar alto contraste preto e branco";
+      contrastButton.setAttribute("aria-label", label);
+      contrastButton.title = label;
+    }
+  };
+  applyAppearance();
+  themeButton?.addEventListener("click", () => {
+    savedTheme = savedTheme === "light" ? "dark" : "light";
+    try { localStorage.setItem(preferenceKeys.theme, savedTheme); } catch (_) {}
+    applyAppearance();
+  });
+  contrastButton?.addEventListener("click", () => {
+    savedContrast = savedContrast === "high" ? "normal" : "high";
+    try { localStorage.setItem(preferenceKeys.contrast, savedContrast); } catch (_) {}
+    applyAppearance();
+  });
+
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
