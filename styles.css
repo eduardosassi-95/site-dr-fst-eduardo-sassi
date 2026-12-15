@@ -453,3 +453,5 @@ h1 em, h2 em {
 
 .eyebrow, .section-kicker { color: #94e4e0; }
 .step > span { color: #63d9d7; }
+
+:where(a, button, summary):focus-visible, .whatsapp-float:focus-visible, .exit-intent a:focus-visible, .exit-intent-close:focus-visible { outline: 3px solid #8de7e1; outline-offset: 4px; }
