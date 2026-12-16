@@ -65,8 +65,8 @@ Priorizar contatos qualificados e avaliações agendadas, não volume de página
 - O GitHub está conectado ao Cloudflare Workers Builds. Um commit de código em `main` foi verificado com build `Workers Builds: site-dr-fst-eduardo-sassi` concluído com sucesso em 2026-12-15. Builds da branch principal publicam automaticamente; commits na `main` devem ser tratados como publicação.
 - O README estava desatualizado e chamava o projeto de Cloudflare Pages. Foi corrigido em 2026-12-16 para documentar Workers Builds e o domínio customizado.
 - O proprietário prefere que alterações sejam feitas diretamente no GitHub, sem edição ou commit local. Usar a integração GitHub e registrar mudanças diretamente na `main`, salvo se uma branch de revisão for melhor para uma alteração de risco maior.
-- O conteúdo do site tinha `noindex, follow` em todas as 36 páginas na última auditoria. `robots.txt` permite rastreamento. Não retirar o `noindex` do site de teste antes de validar o domínio e o conteúdo.
-- Não há `sitemap.xml` nem canonical no snapshot anterior à configuração do domínio.
+- As 36 páginas agora usam `index, follow`, canonical e `og:url` apontando para as URLs limpas de `https://eduardosassi.fst.br`. Os links internos foram ajustados para as rotas limpas.
+- `sitemap.xml` lista as 36 URLs oficiais, e `robots.txt` declara sua localização. `_redirects` contém regras 301 de todas as páginas `.html` para as URLs limpas e redireciona `/favicon.ico` para o SVG de marca. Nove carregamentos quebrados de `/exit-intent.js` foram removidos: a funcionalidade de saída já está implementada em `script.js`.
 - Auditoria de 2026-12-15: títulos e H1 únicos nas 36 páginas; nenhum link interno quebrado detectado. Há ressalvas/endereço padronizados repetidos, mas não páginas inteiras duplicadas. Evitar aumentar essa repetição.
 - O retrato profissional pede imagem Google com largura `w480`; a foto da sala permanece em `w1265`. As imagens vêm de URLs externas do Google. Não foi medido o tamanho real transferido por rede.
 - Não adicionar ou executar testes automatizados sem pedido. Auditorias de conteúdo, links e inspeções manuais são distintas de testes.
@@ -89,14 +89,11 @@ A estimativa da home era cerca de 68,9 KB de HTML/CSS/JavaScript/configuração 
 
 ## Estado do domínio e próximos passos
 
-**Último estado informado pelo proprietário:** comprou `eduardosassi.fst.br` no Registro.br e alterou os nameservers para:
+**Estado atualizado em 2026-12-16:** o proprietário confirma que `eduardosassi.fst.br` está conectado ao Cloudflare e já abre no celular e no computador em redes diferentes. O domínio continua registrado no Registro.br.
 
-- `archer.ns.cloudflare.com`
-- `rihana.ns.cloudflare.com`
+As mudanças de SEO estão preparadas na branch `seo/indexing-and-resource-fixes` e ainda precisam ser verificadas após o merge/publicação. O estado HTTP real de 301, 404, sitemap e canonical não foi medido por esta sessão.
 
-O Registro.br informou que a alteração está propagando. Isso foi relatado pelo proprietário e ainda não foi confirmado como zona ativa no Cloudflare.
-
-Quando a zone ficar **Active**:
+Após a publicação:
 
 1. No Cloudflare, abrir **Workers & Pages → site-dr-fst-eduardo-sassi → Settings → Domains & Routes → Add → Custom Domain** e adicionar `eduardosassi.fst.br`.
 2. Aguardar DNS/certificado HTTPS e testar home, links internos, WhatsApp e páginas de conteúdo.
