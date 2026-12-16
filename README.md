@@ -12,6 +12,7 @@ Site estático responsivo, sem framework. O repositório está conectado ao Clou
 - `script.js`: menu, ano automático, links do WhatsApp e banner de saída.
 - `config.js`: configurações públicas do site, incluindo o telefone do WhatsApp.
 - `_headers`: regras de cabeçalho para os arquivos estáticos servidos pelo Cloudflare Workers.
+- `exit-intent.js`: arquivo de compatibilidade para páginas antigas ainda em cache; a lógica atual do banner está em `script.js`.
 - `robots.txt`: permite rastreamento e aponta para `sitemap.xml` no domínio oficial. As páginas têm canonical e `index, follow` para `https://eduardosassi.fst.br`.
 - Retrato profissional e foto da sala são imagens publicadas pelo proprietário no Perfil da Empresa do Google. O símbolo oficial da fisioterapia é a única marca.
 
