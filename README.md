@@ -2,6 +2,8 @@
 
 Site estático responsivo, sem framework. O repositório está conectado ao Cloudflare Workers Builds: commits na branch `main` acionam a publicação do Worker `site-dr-fst-eduardo-sassi`. O endereço atual de teste é `https://site-dr-fst-eduardo-sassi.eduardosassi.workers.dev/`.
 
+> Para continuar o projeto com a mesma direção, público, critérios editoriais e estado técnico, leia o [guia de continuidade](HANDOFF.md).
+
 ## Estrutura
 
 - `index.html`: conteúdo da página inicial, metadados, Open Graph e dados estruturados.
