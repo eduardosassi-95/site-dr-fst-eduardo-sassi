@@ -66,7 +66,7 @@ Priorizar contatos qualificados e avaliações agendadas, não volume de página
 - O README estava desatualizado e chamava o projeto de Cloudflare Pages. Foi corrigido em 2026-12-16 para documentar Workers Builds e o domínio customizado.
 - O proprietário prefere que alterações sejam feitas diretamente no GitHub, sem edição ou commit local. Usar a integração GitHub e registrar mudanças diretamente na `main`, salvo se uma branch de revisão for melhor para uma alteração de risco maior.
 - As 36 páginas agora usam `index, follow`, canonical e `og:url` apontando para as URLs limpas de `https://eduardosassi.fst.br`. Os links internos foram ajustados para as rotas limpas.
-- `sitemap.xml` lista as 36 URLs oficiais, e `robots.txt` declara sua localização. `_redirects` contém regras 301 de todas as páginas `.html` para as URLs limpas e redireciona `/favicon.ico` para o SVG de marca. Nove carregamentos quebrados de `/exit-intent.js` foram removidos: a funcionalidade de saída já está implementada em `script.js`.
+- `sitemap.xml` lista as 36 URLs oficiais, e `robots.txt` declara sua localização. `_redirects` contém regras 301 de todas as páginas `.html` para as URLs limpas e redireciona `/favicon.ico` para o SVG de marca. Nove referências quebradas a `/exit-intent.js` foram removidas. O arquivo de compatibilidade `exit-intent.js` agora existe para páginas antigas em cache; a lógica do banner continua em `script.js`.
 - Auditoria de 2026-12-15: títulos e H1 únicos nas 36 páginas; nenhum link interno quebrado detectado. Há ressalvas/endereço padronizados repetidos, mas não páginas inteiras duplicadas. Evitar aumentar essa repetição.
 - O retrato profissional pede imagem Google com largura `w480`; a foto da sala permanece em `w1265`. As imagens vêm de URLs externas do Google. Não foi medido o tamanho real transferido por rede.
 - Não adicionar ou executar testes automatizados sem pedido. Auditorias de conteúdo, links e inspeções manuais são distintas de testes.
@@ -96,7 +96,7 @@ As mudanças de SEO estão preparadas na branch `seo/indexing-and-resource-fixes
 Após a publicação:
 
 1. Verificar no domínio real que URLs `.html` respondem com 301 para o destino limpo e que cada destino responde 200.
-2. Conferir que `/favicon.ico`, `/robots.txt` e `/sitemap.xml` não retornam 404; confirmar que páginas não requisitam mais `/exit-intent.js`.
+2. Conferir que `/favicon.ico`, `/robots.txt` e `/sitemap.xml` não retornam 404; confirmar que as páginas atuais não requisitam mais `/exit-intent.js` e que a rota de compatibilidade retorna 200.
 3. Validar sitemap XML, canonicals, links internos e JSON-LD com ferramentas oficiais. O site deve manter 36 entradas no sitemap após as correções atuais.
 4. No Google Search Console, verificar a propriedade `https://eduardosassi.fst.br/` (ou uma propriedade de domínio via TXT), enviar o sitemap e inspecionar as páginas principais. Repetir no Bing Webmaster Tools.
 5. Acompanhar indexação, consultas, impressões, CTR e cliques; métricas finais são contatos qualificados e consultas reais.
