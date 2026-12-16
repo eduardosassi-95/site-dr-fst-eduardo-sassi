@@ -12,7 +12,7 @@ Site estático responsivo, sem framework. O repositório está conectado ao Clou
 - `script.js`: menu, ano automático, links do WhatsApp e banner de saída.
 - `config.js`: configurações públicas do site, incluindo o telefone do WhatsApp.
 - `_headers`: regras de cabeçalho para os arquivos estáticos servidos pelo Cloudflare Workers.
-- `robots.txt`: permite rastreamento. As páginas mantêm `noindex, follow` enquanto o endereço é de teste.
+- `robots.txt`: permite rastreamento e aponta para `sitemap.xml` no domínio oficial. As páginas têm canonical e `index, follow` para `https://eduardosassi.fst.br`.
 - Retrato profissional e foto da sala são imagens publicadas pelo proprietário no Perfil da Empresa do Google. O símbolo oficial da fisioterapia é a única marca.
 
 ## Publicação pelo GitHub
@@ -24,29 +24,20 @@ Site estático responsivo, sem framework. O repositório está conectado ao Clou
 
 Documentação oficial: [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/).
 
-## Conectar o domínio eduardosassi.fst.br
+## Domínio e publicação
 
-O domínio continua registrado no Registro.br. O DNS será delegado ao Cloudflare, sem transferir o registro do domínio.
-
-1. No painel Cloudflare, adicione `eduardosassi.fst.br` como um site/zone e conclua a ativação.
-2. Se já houver registros DNS em uso, como e-mail, confira e replique os registros necessários antes de trocar os nameservers.
-3. Copie os nameservers atribuídos pelo Cloudflare e substitua os nameservers atuais na configuração do domínio no Registro.br. Use exatamente os dois valores mostrados pelo Cloudflare.
-4. Aguarde o Cloudflare indicar que a zone está ativa.
-5. No Worker `site-dr-fst-eduardo-sassi`, abra **Settings → Domains & Routes → Add → Custom Domain** e adicione `eduardosassi.fst.br`.
-6. Aguarde a criação do DNS e do certificado TLS pelo Cloudflare. Depois confira a página inicial, algumas páginas internas, o WhatsApp e o acesso por HTTPS no domínio novo.
-
-O Custom Domain conecta o hostname ao mesmo Worker que recebe os deploys da `main`; assim, as atualizações pelo GitHub continuam iguais. O endereço `workers.dev` pode permanecer disponível enquanto o domínio novo é validado.
+O proprietário confirma que `eduardosassi.fst.br` já está conectado ao Worker e acessível no computador e no celular, inclusive em redes diferentes. O Registro.br continua como registrador; as atualizações na branch `main` seguem pelo Cloudflare Workers Builds para o mesmo Worker.
 
 Documentação oficial: [Cloudflare Workers Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
-## SEO antes do lançamento
+## SEO e indexação
 
-- Enquanto o site for de teste, mantenha o `noindex`.
-- Depois de validar o domínio oficial, atualize as URLs canônicas, `og:url` e as referências do site para `https://eduardosassi.fst.br`.
-- Crie `sitemap.xml` usando somente as URLs oficiais e atualize `robots.txt` com a localização do sitemap.
-- Retire o `noindex` das páginas oficiais apenas quando o conteúdo estiver pronto para ser indexado.
-- Para evitar que o endereço temporário concorra com o oficial, mantenha `workers.dev` fora do índice (por exemplo, com `X-Robots-Tag: noindex` específico para esse hostname em `_headers`) ou desative esse hostname depois da validação.
-- Verifique o domínio no Google Search Console e no Bing Webmaster Tools e envie o sitemap.
+- As 36 páginas HTML têm `index, follow`, canonical e Open Graph apontando para URLs limpas em `https://eduardosassi.fst.br`.
+- `_redirects` define redirects permanentes 301 de cada URL `.html` para a versão limpa e encaminha `/favicon.ico` ao símbolo SVG da fisioterapia.
+- `sitemap.xml` lista as 36 URLs canônicas; `robots.txt` aponta para o sitemap.
+- Os links internos usam URLs limpas para evitar redirects desnecessários.
+- A página inicial contém dados estruturados `Physiotherapy` com endereço e telefone confirmados, sem horário inventado.
+- Próxima etapa fora do repositório: verificar a propriedade no Google Search Console e Bing Webmaster Tools, enviar o sitemap e acompanhar rastreamento/indexação. `workers.dev` conserva os canonicals do domínio oficial.
 
 ## Antes de divulgar
 
