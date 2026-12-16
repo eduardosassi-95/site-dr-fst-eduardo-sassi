@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://eduardosassi.fst.br/sitemap.xml
