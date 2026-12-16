@@ -95,14 +95,12 @@ As mudanças de SEO estão preparadas na branch `seo/indexing-and-resource-fixes
 
 Após a publicação:
 
-1. No Cloudflare, abrir **Workers & Pages → site-dr-fst-eduardo-sassi → Settings → Domains & Routes → Add → Custom Domain** e adicionar `eduardosassi.fst.br`.
-2. Aguardar DNS/certificado HTTPS e testar home, links internos, WhatsApp e páginas de conteúdo.
-3. Decidir se `workers.dev` será desativado ou mantido fora do índice. Evitar duas versões indexáveis do mesmo site; considerar `X-Robots-Tag: noindex` específico em `_headers` para o host temporário ou redirecionamento.
-4. Atualizar canonical e Open Graph para `https://eduardosassi.fst.br`; criar `sitemap.xml` apenas com URLs finais; atualizar `robots.txt`.
-5. Retirar o `noindex` das páginas oficiais somente quando o proprietário considerar o site pronto para indexação. Se `workers.dev` permanecer ativo, preservar uma regra que mantenha esse host fora do índice.
-6. Verificar a propriedade no Search Console e Bing Webmaster Tools, enviar sitemap e acompanhar indexação e consultas.
-7. A partir daí, medir consultas/contactos reais e melhorar as páginas com base nos dados, mantendo o conteúdo médico responsável.
-
+1. Verificar no domínio real que URLs `.html` respondem com 301 para o destino limpo e que cada destino responde 200.
+2. Conferir que `/favicon.ico`, `/robots.txt` e `/sitemap.xml` não retornam 404; confirmar que páginas não requisitam mais `/exit-intent.js`.
+3. Validar sitemap XML, canonicals, links internos e JSON-LD com ferramentas oficiais. O site deve manter 36 entradas no sitemap após as correções atuais.
+4. No Google Search Console, verificar a propriedade `https://eduardosassi.fst.br/` (ou uma propriedade de domínio via TXT), enviar o sitemap e inspecionar as páginas principais. Repetir no Bing Webmaster Tools.
+5. Acompanhar indexação, consultas, impressões, CTR e cliques; métricas finais são contatos qualificados e consultas reais.
+6. Se `workers.dev` permanecer ativo, os canonicals devem continuar apontando para o domínio oficial; acompanhar a seleção de canonical nos relatórios.
 O Registro.br continua como registrador; a delegação dos nameservers ao Cloudflare não transfere a titularidade do domínio. Se houver DNSSEC ativo ou e-mail já configurado, resolver esses registros antes/depois da migração com cuidado.
 
 ## Fluxo de trabalho recomendado para a próxima IA
