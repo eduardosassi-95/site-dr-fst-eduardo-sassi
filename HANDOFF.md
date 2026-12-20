@@ -1,6 +1,6 @@
 # Handoff do projeto — site Dr. Fst. Eduardo Sassi
 
-**Atualizado em:** 2026-12-16  
+**Atualizado em:** 2026-12-20  
 **Repositório:** `eduardosassi-95/site-dr-fst-eduardo-sassi`  
 **Branch de publicação:** `main`  
 **Idioma e mercado:** português brasileiro; Curitiba/PR, com foco no Bacacheri e consultas sobre atendimento domiciliar.
@@ -61,11 +61,11 @@ Priorizar contatos qualificados e avaliações agendadas, não volume de página
 
 - Site estático, HTML/CSS/JavaScript, sem framework. Arquivos principais: `index.html`, `artigos.html`, `styles.css`, `script.js`, `config.js`, `_headers`, `robots.txt`.
 - Há 36 arquivos HTML na raiz (contagem da verificação de 2026-12-16).
-- O Worker Cloudflare se chama `site-dr-fst-eduardo-sassi` e o endereço temporário é https://site-dr-fst-eduardo-sassi.eduardosassi.workers.dev/.
+- O Worker Cloudflare se chama `site-dr-fst-eduardo-sassi`. O domínio oficial e endereço principal do site é https://eduardosassi.fst.br/. O endereço https://site-dr-fst-eduardo-sassi.eduardosassi.workers.dev/ é apenas o endereço técnico secundário do Worker.
 - O GitHub está conectado ao Cloudflare Workers Builds. Um commit de código em `main` foi verificado com build `Workers Builds: site-dr-fst-eduardo-sassi` concluído com sucesso em 2026-12-15. Builds da branch principal publicam automaticamente; commits na `main` devem ser tratados como publicação.
 - O README estava desatualizado e chamava o projeto de Cloudflare Pages. Foi corrigido em 2026-12-16 para documentar Workers Builds e o domínio customizado.
 - O proprietário prefere que alterações sejam feitas diretamente no GitHub, sem edição ou commit local. Usar a integração GitHub e registrar mudanças diretamente na `main`, salvo se uma branch de revisão for melhor para uma alteração de risco maior.
-- As 36 páginas agora usam `index, follow`, canonical e `og:url` apontando para as URLs limpas de `https://eduardosassi.fst.br`. Os links internos foram ajustados para as rotas limpas.
+- As páginas HTML indexáveis usam `index, follow`, canonical e `og:url` apontando para URLs limpas de `https://eduardosassi.fst.br`. Os links internos foram ajustados para as rotas limpas. O domínio próprio deve permanecer como referência canônica; não substituir por `workers.dev`.
 - `sitemap.xml` lista as 36 URLs oficiais, e `robots.txt` declara sua localização. `_redirects` contém regras 301 de todas as páginas `.html` para as URLs limpas e redireciona `/favicon.ico` para o SVG de marca. Nove referências quebradas a `/exit-intent.js` foram removidas. O arquivo de compatibilidade `exit-intent.js` agora existe para páginas antigas em cache; a lógica do banner continua em `script.js`.
 - Auditoria de 2026-12-15: títulos e H1 únicos nas 36 páginas; nenhum link interno quebrado detectado. Há ressalvas/endereço padronizados repetidos, mas não páginas inteiras duplicadas. Evitar aumentar essa repetição.
 - O retrato profissional pede imagem Google com largura `w480`; a foto da sala permanece em `w1265`. As imagens vêm de URLs externas do Google. Não foi medido o tamanho real transferido por rede.
@@ -89,15 +89,15 @@ A estimativa da home era cerca de 68,9 KB de HTML/CSS/JavaScript/configuração 
 
 ## Estado do domínio e próximos passos
 
-**Estado atualizado em 2026-12-16:** o proprietário confirma que `eduardosassi.fst.br` está conectado ao Cloudflare e já abre no celular e no computador em redes diferentes. O domínio continua registrado no Registro.br.
+**Estado atualizado em 2026-12-20:** o proprietário confirma que `eduardosassi.fst.br` está conectado ao Cloudflare e abre no celular e no computador em redes diferentes. O domínio continua registrado no Registro.br. Este é o endereço oficial para divulgação, indexação e links públicos; `workers.dev` é somente o endereço técnico secundário.
 
-As mudanças de SEO estão preparadas na branch `seo/indexing-and-resource-fixes` e ainda precisam ser verificadas após o merge/publicação. O estado HTTP real de 301, 404, sitemap e canonical não foi medido por esta sessão.
+As alterações básicas de SEO (canonical, `og:url`, `index, follow`, sitemap, robots e redirects) já foram integradas à branch `main` pelo PR #1 em 2026-12-16. Não tratar essas alterações como pendentes de merge. O estado HTTP real de 301, 404, sitemap e canonical ainda precisa ser verificado diretamente no domínio publicado.
 
 Após a publicação:
 
 1. Verificar no domínio real que URLs `.html` respondem com 301 para o destino limpo e que cada destino responde 200.
 2. Conferir que `/favicon.ico`, `/robots.txt` e `/sitemap.xml` não retornam 404; confirmar que as páginas atuais não requisitam mais `/exit-intent.js` e que a rota de compatibilidade retorna 200.
-3. Validar sitemap XML, canonicals, links internos e JSON-LD com ferramentas oficiais. O site deve manter 36 entradas no sitemap após as correções atuais.
+3. Validar sitemap XML, canonicals, links internos e JSON-LD com ferramentas oficiais. A contagem de URLs no sitemap deve corresponder às páginas indexáveis atuais.
 4. No Google Search Console, verificar a propriedade `https://eduardosassi.fst.br/` (ou uma propriedade de domínio via TXT), enviar o sitemap e inspecionar as páginas principais. Repetir no Bing Webmaster Tools.
 5. Acompanhar indexação, consultas, impressões, CTR e cliques; métricas finais são contatos qualificados e consultas reais.
 6. Se `workers.dev` permanecer ativo, os canonicals devem continuar apontando para o domínio oficial; acompanhar a seleção de canonical nos relatórios.
