@@ -1,6 +1,6 @@
 # Dr. Fst. Eduardo Sassi — site
 
-Site estático responsivo, sem framework. O repositório está conectado ao Cloudflare Workers Builds: commits na branch `main` acionam a publicação do Worker `site-dr-fst-eduardo-sassi`. O endereço atual de teste é `https://site-dr-fst-eduardo-sassi.eduardosassi.workers.dev/`.
+Site estático responsivo, sem framework. O endereço oficial do site é **https://eduardosassi.fst.br/**. O repositório está conectado ao Cloudflare Workers Builds: commits na branch `main` acionam a publicação do Worker `site-dr-fst-eduardo-sassi`. O endereço `https://site-dr-fst-eduardo-sassi.eduardosassi.workers.dev/` é o endereço técnico secundário do Worker, não o endereço principal a divulgar.
 
 > Para continuar o projeto com a mesma direção, público, critérios editoriais e estado técnico, leia o [guia de continuidade](HANDOFF.md).
 
@@ -13,7 +13,7 @@ Site estático responsivo, sem framework. O repositório está conectado ao Clou
 - `config.js`: configurações públicas do site, incluindo o telefone do WhatsApp.
 - `_headers`: regras de cabeçalho para os arquivos estáticos servidos pelo Cloudflare Workers.
 - `exit-intent.js`: arquivo de compatibilidade para páginas antigas ainda em cache; a lógica atual do banner está em `script.js`.
-- `robots.txt`: permite rastreamento e aponta para `sitemap.xml` no domínio oficial. As páginas têm canonical e `index, follow` para `https://eduardosassi.fst.br`.
+- `robots.txt`: permite rastreamento e aponta para `https://eduardosassi.fst.br/sitemap.xml`. As páginas indexáveis usam canonical e `index, follow` no domínio oficial `https://eduardosassi.fst.br`.
 - Retrato profissional e foto da sala são imagens publicadas pelo proprietário no Perfil da Empresa do Google. O símbolo oficial da fisioterapia é a única marca.
 
 ## Publicação pelo GitHub
@@ -27,7 +27,7 @@ Documentação oficial: [Cloudflare Workers Builds](https://developers.cloudflar
 
 ## Domínio e publicação
 
-O proprietário confirma que `eduardosassi.fst.br` já está conectado ao Worker e acessível no computador e no celular, inclusive em redes diferentes. O Registro.br continua como registrador; as atualizações na branch `main` seguem pelo Cloudflare Workers Builds para o mesmo Worker.
+O proprietário confirma que `eduardosassi.fst.br` já está conectado ao Worker e acessível no computador e no celular, inclusive em redes diferentes. Use sempre `https://eduardosassi.fst.br/` como endereço oficial em divulgação, canonicals, sitemap e links públicos. O endereço `workers.dev` permanece apenas como endereço técnico secundário. O Registro.br continua como registrador; as atualizações na branch `main` seguem pelo Cloudflare Workers Builds para o mesmo Worker.
 
 Documentação oficial: [Cloudflare Workers Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
